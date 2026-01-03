@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 适配手机屏幕，这行代码在移动端开发非常重要 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人空间 - 首页</title>
+
+    <!-- 这里是简单的样式表 (CSS)，为了让页面不那么丑，帮你做了简单的排版 -->
+    <style>
+        /* 全局基础设置 */
+        body { font-family: "微软雅黑", sans-serif; margin: 0; padding: 0; line-height: 1.6; background-color: #f4f4f4; color: #333; }
+        
+        /* 布局容器 */
+        .container { width: 90%; max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        /* 1. 导航栏样式 */
+        header { background: #333; color: #fff; padding: 1rem 0; }
+        nav ul { list-style: none; padding: 0; text-align: center; }
+        nav ul li { display: inline; margin: 0 15px; }
+        nav a { color: #fff; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #ff9800; }
+
+        /* 2. 个人简介区样式 */
+        .hero { background: white; text-align: center; padding: 50px 20px; margin-bottom: 20px; border-radius: 8px; }
+        .hero h1 { margin: 0; color: #2c3e50; }
+        .btn { display: inline-block; background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 10px; }
+
+        /* 通用板块标题样式 */
+        h2.section-title { border-left: 5px solid #007bff; padding-left: 10px; margin-top: 40px; }
+
+        /* 3. 文章区样式 */
+        .article-card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .meta-info { font-size: 0.9em; color: #888; margin-top: 10px; }
+
+        /* 4. 游戏区样式 (网格布局) */
+        .game-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+        .game-card { flex: 1; min-width: 200px; background: #222; color: white; padding: 20px; text-align: center; border-radius: 8px; }
+        .game-placeholder { height: 100px; background: #444; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
+
+        /* 5. 音乐区样式 */
+        .music-box { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #ddd; display: flex; align-items: center; gap: 20px; }
+        
+        /* 6. 评论区样式 */
+        .comment-section { background: #eef2f5; padding: 30px; margin-top: 50px; border-radius: 8px; }
+        .comment-form input, .comment-form textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .comment-list { list-style: none; padding: 0; }
+        .comment-list li { background: white; padding: 15px; margin-bottom: 10px; border-radius: 5px; border-left: 3px solid #007bff; }
+
+        /* 页脚 */
+        footer { text-align: center; padding: 20px; color: #666; font-size: 0.9em; margin-top: 40px; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 顶部导航栏 (Semantic: header, nav) -->
+    <header>
+        <div class="container">
+            <nav>
+                <ul>
+                    <!-- 这里的 # 表示链接暂时跳到本页 -->
+                    <li><a href="#">🏠 首页</a></li>
+                    <li><a href="#articles">📖 阅览室</a></li>
+                    <li><a href="#games">🎮 游戏厅</a></li>
+                    <li><a href="#music">🎵 音乐台</a></li>
+                    <li><a href="#about">🙋‍♂️ 关于我</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. 个人展示区 (Semantic: section) -->
+    <main class="container">
+        <section class="hero">
+            <!-- 假设这里有一张你的头像 -->
+            <img src="https://via.placeholder.com/100" alt="我的头像" style="border-radius: 50%;">
+            <h1>你好，我是 [你的名字]</h1>
+            <p>欢迎来到我的数字花园。这里有我的脑洞、代码和故事。</p>
+            <a href="#articles" class="btn">开始阅读</a>
+        </section>
+
+        <!-- 3. 文章内容区 (Semantic: section, article) -->
+        <section id="articles">
+            <h2 class="section-title">📖 最新文章 & 小说</h2>
+            
+            <!-- 文章 1 -->
+            <article class="article-card">
+                <h3>[连载] 星际迷航日记 - 第1章</h3>
+                <p>这是小说的简介部分。今天天气不错，飞船降落在了一个未知的星球上...</p>
+                <div class="meta-info">
+                    <span>📅 2026-01-03</span> | 
+                    <span>💬 评论(12)</span> | 
+                    <a href="#">阅读全文 &gt;</a>
+                </div>
+            </article>
+
+            <!-- 文章 2 -->
+            <article class="article-card">
+                <h3>[杂谈] 为什么我现在才开始学 HTML5？</h3>
+                <p>其实技术永远都不晚。这篇文章记录了我学习编程的心路历程。</p>
+                <div class="meta-info">
+                    <span>📅 2026-01-02</span> | 
+                    <span>💬 评论(5)</span> | 
+                    <a href="#">阅读全文 &gt;</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- 4. 网页游戏区 (Semantic: section) -->
+        <section id="games">
+            <h2 class="section-title">🎮 游戏实验室</h2>
+            <div class="game-grid">
+                <!-- 游戏 1 -->
+                <div class="game-card">
+                    <div class="game-placeholder">游戏截图</div>
+                    <h3>贪吃蛇 2026</h3>
+                    <p>经典的复刻版本。</p>
+                    <button>开始游戏</button>
+                </div>
+                <!-- 游戏 2 -->
+                <div class="game-card">
+                    <div class="game-placeholder">Loading...</div>
+                    <h3>神秘RPG</h3>
+                    <p>正在开发中...</p>
+                    <button disabled>敬请期待</button>
+                </div>
+                <!-- 游戏 3 -->
+                <div class="game-card">
+                    <div class="game-placeholder">算数挑战</div>
+                    <h3>心算大师</h3>
+                    <p>锻炼你的大脑。</p>
+                    <button>开始挑战</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 音乐板块 (Semantic: section, audio) -->
+        <section id="music">
+            <h2 class="section-title">🎵 这里的BGM</h2>
+            <div class="music-box">
+                <!-- 专辑封面占位 -->
+                <div style="width: 80px; height: 80px; background: #ddd; display:flex; align-items:center; justify-content:center;">封面</div>
+                
+                <div>
+                    <h3>精选歌单：Coding Time</h3>
+                    <p>适合写代码时听的轻音乐</p>
+                    <!-- HTML5 核心标签：Audio -->
+                    <!-- controls 属性让浏览器显示默认的播放条 -->
+                    <audio controls>
+                        <source src="music.mp3" type="audio/mpeg">
+                        您的浏览器不支持音频播放。
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 评论留言区 (Semantic: section, form) -->
+        <section id="comments" class="comment-section">
+            <h2 class="section-title">💬 留言板</h2>
+            
+            <!-- 留言列表展示 -->
+            <ul class="comment-list">
+                <li>
+                    <strong>路人甲：</strong> <small>2026-01-03 10:00</small><br>
+                    这个网站布局很清晰，博主加油！
+                </li>
+                <li>
+                    <strong>游戏迷：</strong> <small>2026-01-02 18:30</small><br>
+                    那个贪吃蛇的游戏什么时候上线？
+                </li>
+            </ul>
+
+            <!-- 提交留言的表单 -->
+            <div class="comment-form">
+                <h4>发表你的看法：</h4>
+                <form action="#">
+                    <input type="text" placeholder="你的昵称 (Name)">
+                    <textarea rows="4" placeholder="写下你的评论..."></textarea>
+                    <button type="submit" class="btn">提交评论</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. 页脚 (Semantic: footer) -->
+    <footer>
+        <p>&copy; 2026 我的个人主页 | Powered by HTML5</p>
+        <p>友情链接：<a href="#">GitHub</a> | <a href="#">Twitter</a></p>
+    </footer>
+
+</body>
+</html>
